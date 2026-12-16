@@ -1,0 +1,762 @@
+{
+  "data_origin": [
+    "synthetic"
+  ],
+  "rows": 1000000,
+  "dataset_sha256": "b29072ebead6637af09f7d769ae908cb5c9541557f20be1b874d662c136e0300",
+  "reproducibility": {
+    "seed": 20261215,
+    "n_jobs": 4,
+    "xgboost": "3.4.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0"
+  },
+  "split": {
+    "train": {
+      "rows": 630374,
+      "label_counts": {
+        "probable_bot": 160843,
+        "bot": 159385,
+        "suspicious": 157050,
+        "legit": 153096
+      }
+    },
+    "validation": {
+      "rows": 170314,
+      "label_counts": {
+        "bot": 43421,
+        "suspicious": 43297,
+        "legit": 42446,
+        "probable_bot": 41150
+      }
+    },
+    "test": {
+      "rows": 199312,
+      "label_counts": {
+        "legit": 54458,
+        "suspicious": 49653,
+        "probable_bot": 48007,
+        "bot": 47194
+      }
+    }
+  },
+  "split_rule": "time: train < 2026-10-01 <= validation < 2026-11-01 <= test",
+  "feature_version": "fyp2-features-v2",
+  "n_features": 68,
+  "models": {
+    "fyp1_heuristic": {
+      "model": "FYP1 rule-based heuristic",
+      "honeypot": {
+        "n_honeypot_bots": 47194,
+        "detection_rate_any_flag": 0.43942026528796035,
+        "detection_rate_high": 0.43942026528796035,
+        "false_flag_rate_on_legit_any": 0.18562929229865216,
+        "false_flag_rate_on_legit_high": 0.18562929229865216,
+        "clean_subset_accuracy_any_flag": 0.6402923700468264,
+        "clean_subset_balanced_accuracy_any_flag": 0.6268954864946541,
+        "high_flag_rate_by_weak_label": {
+          "legit": 0.18562929229865216,
+          "suspicious": 0.2715646587315973,
+          "probable_bot": 0.43085383381590187,
+          "bot": 0.43942026528796035
+        },
+        "precision_high_vs_botlike_at_natural_rate": 0.11444997874309769
+      },
+      "synthetic_truth": {
+        "recall_nonhuman_any": 0.37145562559991696,
+        "recall_nonhuman_high": 0.37145562559991696,
+        "recall_bots_missed_by_honeypot_any": 0.3414770921733929,
+        "recall_bots_missed_by_honeypot_high": 0.3414770921733929,
+        "false_flag_rate_true_humans_any": 0.17154950802233845,
+        "false_flag_rate_true_humans_high": 0.17154950802233845,
+        "accuracy_vs_true_actor_any": 0.4749187203981697,
+        "per_actor": {
+          "ad_click_bot": {
+            "n": 39314,
+            "flag_any": 0.09213003001475302,
+            "flag_high": 0.09213003001475302
+          },
+          "click_farm_human": {
+            "n": 6437,
+            "flag_any": 0.11185334783284138,
+            "flag_high": 0.11185334783284138
+          },
+          "headless_bot": {
+            "n": 48255,
+            "flag_any": 0.718619832141747,
+            "flag_high": 0.718619832141747
+          },
+          "human": {
+            "n": 45124,
+            "flag_any": 0.17154950802233845,
+            "flag_high": 0.17154950802233845
+          },
+          "simple_bot": {
+            "n": 50999,
+            "flag_any": 0.32812408086433065,
+            "flag_high": 0.32812408086433065
+          },
+          "sophisticated_bot": {
+            "n": 9183,
+            "flag_any": 0.16563214635739953,
+            "flag_high": 0.16563214635739953
+          }
+        }
+      },
+      "weak_labels": {
+        "accuracy_4class": 0.3262874287549169,
+        "macro_f1_4class": 0.208981991606005,
+        "accuracy_3tier": 0.43033535361644054,
+        "accuracy_fraud_vs_genuine": 0.6118046078510074,
+        "f1_fraud_vs_genuine": 0.5170769461227344,
+        "per_class": {
+          "legit": {
+            "precision": 0.33023075720232026,
+            "recall": 0.8143707077013478,
+            "f1": 0.4699107308415671,
+            "support": 54458
+          },
+          "suspicious": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 49653
+          },
+          "probable_bot": {
+            "precision": 0.3181419672383296,
+            "recall": 0.43085383381590187,
+            "f1": 0.36601723558245297,
+            "support": 48007
+          },
+          "bot": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 47194
+          }
+        },
+        "confusion_matrix": [
+          [
+            44349,
+            0,
+            10109,
+            0
+          ],
+          [
+            36169,
+            0,
+            13484,
+            0
+          ],
+          [
+            27323,
+            0,
+            20684,
+            0
+          ],
+          [
+            26456,
+            0,
+            20738,
+            0
+          ]
+        ]
+      }
+    },
+    "design_rubric": {
+      "model": "Design.md \u00a72 weak-label rubric (circular; diagnostic)",
+      "honeypot": {
+        "n_honeypot_bots": 47194,
+        "detection_rate_any_flag": 0.8524176802135864,
+        "detection_rate_high": 0.2886595753697504,
+        "false_flag_rate_on_legit_any": 0.0,
+        "false_flag_rate_on_legit_high": 0.0,
+        "clean_subset_accuracy_any_flag": 0.931481918703026,
+        "clean_subset_balanced_accuracy_any_flag": 0.9262088401067932,
+        "high_flag_rate_by_weak_label": {
+          "legit": 0.0,
+          "suspicious": 0.0,
+          "probable_bot": 0.6637157081258983,
+          "bot": 0.2886595753697504
+        },
+        "precision_high_vs_botlike_at_natural_rate": 1.0
+      },
+      "synthetic_truth": {
+        "recall_nonhuman_any": 0.831692479310971,
+        "recall_nonhuman_high": 0.2942836018367188,
+        "recall_bots_missed_by_honeypot_any": 0.8225507972409668,
+        "recall_bots_missed_by_honeypot_high": 0.2967643045404415,
+        "false_flag_rate_true_humans_any": 0.21389947699672016,
+        "false_flag_rate_true_humans_high": 0.0024598883077741334,
+        "accuracy_vs_true_actor_any": 0.8213705145701212,
+        "per_actor": {
+          "ad_click_bot": {
+            "n": 39314,
+            "flag_any": 0.7293584982449001,
+            "flag_high": 0.10482270946736531
+          },
+          "click_farm_human": {
+            "n": 6437,
+            "flag_any": 0.4996116203200249,
+            "flag_high": 0.018797576510796957
+          },
+          "headless_bot": {
+            "n": 48255,
+            "flag_any": 0.9194073153041136,
+            "flag_high": 0.2629572065070977
+          },
+          "human": {
+            "n": 45124,
+            "flag_any": 0.21389947699672016,
+            "flag_high": 0.0024598883077741334
+          },
+          "simple_bot": {
+            "n": 50999,
+            "flag_any": 0.9888233102609855,
+            "flag_high": 0.5576972097492108
+          },
+          "sophisticated_bot": {
+            "n": 9183,
+            "flag_any": 0.16900794947185016,
+            "flag_high": 0.00021779374931939454
+          }
+        }
+      }
+    },
+    "logistic_regression": {
+      "model": "Logistic regression",
+      "honeypot": {
+        "n_honeypot_bots": 47194,
+        "detection_rate_any_flag": 0.9059626223672501,
+        "detection_rate_high": 0.749968216298682,
+        "false_flag_rate_on_legit_any": 0.09991185868008373,
+        "false_flag_rate_on_legit_high": 0.03130853134525689,
+        "clean_subset_accuracy_any_flag": 0.9028154881359934,
+        "clean_subset_balanced_accuracy_any_flag": 0.9030253818435832,
+        "roc_auc_clean_subset": 0.9755575105638328,
+        "pr_auc_clean_subset": 0.9746407676473652,
+        "roc_auc_vs_all_other_rows": 0.6869848104973061,
+        "high_flag_rate_by_weak_label": {
+          "legit": 0.03130853134525689,
+          "suspicious": 0.41169717841822245,
+          "probable_bot": 0.9273230987147708,
+          "bot": 0.749968216298682
+        },
+        "precision_high_vs_botlike_at_natural_rate": 0.3141607889432005
+      },
+      "weak_labels": {
+        "accuracy_4class": 0.6436240667897568,
+        "macro_f1_4class": 0.6327238156291877,
+        "accuracy_3tier": 0.7529100104358994,
+        "accuracy_fraud_vs_genuine": 0.8121738781408043,
+        "f1_fraud_vs_genuine": 0.8102200141944642,
+        "per_class": {
+          "legit": {
+            "precision": 0.7964804523739885,
+            "recall": 0.9000881413199162,
+            "f1": 0.8451206896551724,
+            "support": 54458
+          },
+          "suspicious": {
+            "precision": 0.5918344487692868,
+            "recall": 0.4256540390308743,
+            "f1": 0.49517360948409167,
+            "support": 49653
+          },
+          "probable_bot": {
+            "precision": 0.7104249840542393,
+            "recall": 0.6264294790343075,
+            "f1": 0.6657884832517877,
+            "support": 48007
+          },
+          "bot": {
+            "precision": 0.4697461826948835,
+            "recall": 0.5945035385854134,
+            "f1": 0.5248124801256991,
+            "support": 47194
+          }
+        },
+        "confusion_matrix": [
+          [
+            49017,
+            3736,
+            2,
+            1703
+          ],
+          [
+            8076,
+            21135,
+            4919,
+            15523
+          ],
+          [
+            11,
+            3478,
+            30073,
+            14445
+          ],
+          [
+            4438,
+            7362,
+            7337,
+            28057
+          ]
+        ]
+      },
+      "synthetic_truth": {
+        "recall_nonhuman_any": 0.8481334474797001,
+        "recall_nonhuman_high": 0.6618673307909825,
+        "recall_bots_missed_by_honeypot_any": 0.822625567788848,
+        "recall_bots_missed_by_honeypot_high": 0.6230068975830421,
+        "false_flag_rate_true_humans_any": 0.15508376916939987,
+        "false_flag_rate_true_humans_high": 0.00015512809148125167,
+        "accuracy_vs_true_actor_any": 0.8474050734526772,
+        "per_actor": {
+          "ad_click_bot": {
+            "n": 39314,
+            "flag_any": 0.7887266622577199,
+            "flag_high": 0.354377575418426
+          },
+          "click_farm_human": {
+            "n": 6437,
+            "flag_any": 0.3340065247786236,
+            "flag_high": 0.0
+          },
+          "headless_bot": {
+            "n": 48255,
+            "flag_any": 0.9552377991917936,
+            "flag_high": 0.9104548751424723
+          },
+          "human": {
+            "n": 45124,
+            "flag_any": 0.15508376916939987,
+            "flag_high": 0.00015512809148125167
+          },
+          "simple_bot": {
+            "n": 50999,
+            "flag_any": 0.9893135159512931,
+            "flag_high": 0.8654483421243554
+          },
+          "sophisticated_bot": {
+            "n": 9183,
+            "flag_any": 0.1159751715125776,
+            "flag_high": 0.005335946858325166
+          }
+        }
+      },
+      "train_seconds": 108.2
+    },
+    "xgboost": {
+      "model": "XGBoost (chosen on validation)",
+      "honeypot": {
+        "n_honeypot_bots": 47194,
+        "detection_rate_any_flag": 0.917616646183837,
+        "detection_rate_high": 0.7047294147561131,
+        "false_flag_rate_on_legit_any": 0.06847478790994894,
+        "false_flag_rate_on_legit_high": 0.05683278857100885,
+        "clean_subset_accuracy_any_flag": 0.9250678786447881,
+        "clean_subset_balanced_accuracy_any_flag": 0.9245709291369439,
+        "roc_auc_clean_subset": 0.986289097339661,
+        "pr_auc_clean_subset": 0.9853633046141876,
+        "roc_auc_vs_all_other_rows": 0.6619889647059229,
+        "high_flag_rate_by_weak_label": {
+          "legit": 0.05683278857100885,
+          "suspicious": 0.2723299699917427,
+          "probable_bot": 0.9696919199283438,
+          "bot": 0.7047294147561131
+        },
+        "precision_high_vs_botlike_at_natural_rate": 0.33348360632223994
+      },
+      "weak_labels": {
+        "accuracy_4class": 0.7303724813357951,
+        "macro_f1_4class": 0.7229689988906598,
+        "accuracy_3tier": 0.8205175804768403,
+        "accuracy_fraud_vs_genuine": 0.8394125792726981,
+        "f1_fraud_vs_genuine": 0.8329741323077404,
+        "per_class": {
+          "legit": {
+            "precision": 0.8784394534970302,
+            "recall": 0.931525212090051,
+            "f1": 0.9042038375502419,
+            "support": 54458
+          },
+          "suspicious": {
+            "precision": 0.7311177578375984,
+            "recall": 0.6645922703562726,
+            "f1": 0.6962695699877621,
+            "support": 49653
+          },
+          "probable_bot": {
+            "precision": 0.7669299277432364,
+            "recall": 0.7605557522861249,
+            "f1": 0.7637295403440882,
+            "support": 48007
+          },
+          "bot": {
+            "precision": 0.5188857025809095,
+            "recall": 0.5367631478577786,
+            "f1": 0.5276730476805466,
+            "support": 47194
+          }
+        },
+        "confusion_matrix": [
+          [
+            50729,
+            634,
+            0,
+            3095
+          ],
+          [
+            3132,
+            32999,
+            3169,
+            10353
+          ],
+          [
+            0,
+            1455,
+            36512,
+            10040
+          ],
+          [
+            3888,
+            10047,
+            7927,
+            25332
+          ]
+        ]
+      },
+      "synthetic_truth": {
+        "recall_nonhuman_any": 0.8608192596051574,
+        "recall_nonhuman_high": 0.6248670454250655,
+        "recall_bots_missed_by_honeypot_any": 0.8357664915789671,
+        "recall_bots_missed_by_honeypot_high": 0.5896405405910612,
+        "false_flag_rate_true_humans_any": 0.1957938126052655,
+        "false_flag_rate_true_humans_high": 0.0017950536299973408,
+        "accuracy_vs_true_actor_any": 0.8480021273179739,
+        "per_actor": {
+          "ad_click_bot": {
+            "n": 39314,
+            "flag_any": 0.775143714707229,
+            "flag_high": 0.23208017500127182
+          },
+          "click_farm_human": {
+            "n": 6437,
+            "flag_any": 0.4186732950132049,
+            "flag_high": 0.013360260991144943
+          },
+          "headless_bot": {
+            "n": 48255,
+            "flag_any": 0.9955445031602943,
+            "flag_high": 0.8948295513418298
+          },
+          "human": {
+            "n": 45124,
+            "flag_any": 0.1957938126052655,
+            "flag_high": 0.0017950536299973408
+          },
+          "simple_bot": {
+            "n": 50999,
+            "flag_any": 0.9899801956901115,
+            "flag_high": 0.861840428243691
+          },
+          "sophisticated_bot": {
+            "n": 9183,
+            "flag_any": 0.11227267777414789,
+            "flag_high": 0.0004355874986387891
+          }
+        }
+      },
+      "params": {
+        "max_depth": 8,
+        "learning_rate": 0.08,
+        "min_child_weight": 1
+      },
+      "n_trees": 325
+    },
+    "xgboost_as_deployed": {
+      "model": "XGBoost with prior-shift correction (as deployed)",
+      "honeypot": {
+        "n_honeypot_bots": 47194,
+        "detection_rate_any_flag": 0.807645039623681,
+        "detection_rate_high": 0.3048904521761241,
+        "false_flag_rate_on_legit_any": 5.508832494766609e-05,
+        "false_flag_rate_on_legit_high": 0.0,
+        "clean_subset_accuracy_any_flag": 0.9106658009680085,
+        "clean_subset_balanced_accuracy_any_flag": 0.9037949756493666,
+        "roc_auc_clean_subset": 0.9813577578540792,
+        "pr_auc_clean_subset": 0.9813754021978619,
+        "roc_auc_vs_all_other_rows": 0.644133551602449,
+        "high_flag_rate_by_weak_label": {
+          "legit": 0.0,
+          "suspicious": 0.003725857450707913,
+          "probable_bot": 0.7097506613618847,
+          "bot": 0.3048904521761241
+        },
+        "precision_high_vs_botlike_at_natural_rate": 0.9756247375011584
+      },
+      "weak_labels": {
+        "accuracy_4class": 0.6724733081801397,
+        "macro_f1_4class": 0.6162393579929747,
+        "accuracy_3tier": 0.7341956329774424,
+        "accuracy_fraud_vs_genuine": 0.7645701212169864,
+        "f1_fraud_vs_genuine": 0.6737945609254212,
+        "per_class": {
+          "legit": {
+            "precision": 0.7825230999152165,
+            "recall": 0.9999449116750523,
+            "f1": 0.8779736712697607,
+            "support": 54458
+          },
+          "suspicious": {
+            "precision": 0.5355098919532291,
+            "recall": 0.8744083942561376,
+            "f1": 0.6642290539972003,
+            "support": 49653
+          },
+          "probable_bot": {
+            "precision": 0.7940403629960721,
+            "recall": 0.610577624096486,
+            "f1": 0.6903275947339912,
+            "support": 48007
+          },
+          "bot": {
+            "precision": 0.5837026934878964,
+            "recall": 0.14510319108361233,
+            "f1": 0.23242711197094662,
+            "support": 47194
+          }
+        },
+        "confusion_matrix": [
+          [
+            54455,
+            3,
+            0,
+            0
+          ],
+          [
+            6051,
+            43417,
+            62,
+            123
+          ],
+          [
+            5,
+            13929,
+            29312,
+            4761
+          ],
+          [
+            9078,
+            23727,
+            7541,
+            6848
+          ]
+        ]
+      },
+      "synthetic_truth": {
+        "recall_nonhuman_any": 0.7843282226891847,
+        "recall_nonhuman_high": 0.315154227306924,
+        "recall_bots_missed_by_honeypot_any": 0.7740434043030451,
+        "recall_bots_missed_by_honeypot_high": 0.31968147746602615,
+        "false_flag_rate_true_humans_any": 0.1947743994326744,
+        "false_flag_rate_true_humans_high": 0.0011967024199982272,
+        "accuracy_vs_true_actor_any": 0.7890593642128924,
+        "per_actor": {
+          "ad_click_bot": {
+            "n": 39314,
+            "flag_any": 0.657831815638195,
+            "flag_high": 0.055400111919418016
+          },
+          "click_farm_human": {
+            "n": 6437,
+            "flag_any": 0.31660711511573714,
+            "flag_high": 0.0034177411837812647
+          },
+          "headless_bot": {
+            "n": 48255,
+            "flag_any": 0.8725727903844162,
+            "flag_high": 0.3312817324629572
+          },
+          "human": {
+            "n": 45124,
+            "flag_any": 0.1947743994326744,
+            "flag_high": 0.0011967024199982272
+          },
+          "simple_bot": {
+            "n": 50999,
+            "flag_any": 0.9784897743093002,
+            "flag_high": 0.5962273770073923
+          },
+          "sophisticated_bot": {
+            "n": 9183,
+            "flag_any": 0.1117281934008494,
+            "flag_high": 0.0
+          }
+        }
+      }
+    }
+  },
+  "xgb_tuning_on_validation": [
+    {
+      "params": {
+        "max_depth": 6,
+        "learning_rate": 0.08,
+        "min_child_weight": 1
+      },
+      "best_iteration": 743,
+      "val_macro_f1": 0.7130375658551653,
+      "val_accuracy_4class": 0.712712988949822,
+      "val_honeypot_detection_any": 0.9202229336035559,
+      "seconds": 219.0
+    },
+    {
+      "params": {
+        "max_depth": 8,
+        "learning_rate": 0.08,
+        "min_child_weight": 1
+      },
+      "best_iteration": 324,
+      "val_macro_f1": 0.7140208364172562,
+      "val_accuracy_4class": 0.7134821564874291,
+      "val_honeypot_detection_any": 0.9217429354459824,
+      "seconds": 118.9
+    },
+    {
+      "params": {
+        "max_depth": 10,
+        "learning_rate": 0.05,
+        "min_child_weight": 5
+      },
+      "best_iteration": 345,
+      "val_macro_f1": 0.7137208116942704,
+      "val_accuracy_4class": 0.7132590391864438,
+      "val_honeypot_detection_any": 0.9233780889431381,
+      "seconds": 150.7
+    }
+  ],
+  "test_predictions_sha256": "c56c4310efcf6e1144db9b3e2c370361efce08bc9d11e51d5a77bcd7ebc43fbb",
+  "feature_importance_gain": [
+    {
+      "feature": "ip_datacenter",
+      "share": 0.1315130189837498
+    },
+    {
+      "feature": "sessions_same_ip_1h",
+      "share": 0.12069966601256282
+    },
+    {
+      "feature": "sessions_same_ip_24h",
+      "share": 0.11137441744477283
+    },
+    {
+      "feature": "js_errors",
+      "share": 0.06672606551813937
+    },
+    {
+      "feature": "scroll_depth_pct",
+      "share": 0.05591031396352682
+    },
+    {
+      "feature": "rage_clicks",
+      "share": 0.03682684610351721
+    },
+    {
+      "feature": "js_ran",
+      "share": 0.03435277862357369
+    },
+    {
+      "feature": "click_count",
+      "share": 0.03434774899489279
+    },
+    {
+      "feature": "landing_page_long",
+      "share": 0.02927374916223328
+    },
+    {
+      "feature": "pointer_straightness",
+      "share": 0.02853897165922104
+    },
+    {
+      "feature": "is_returning",
+      "share": 0.024646113025333292
+    },
+    {
+      "feature": "duration_sec",
+      "share": 0.023770107035888867
+    },
+    {
+      "feature": "device_category=unknown",
+      "share": 0.02067122970648201
+    },
+    {
+      "feature": "browser=Unknown",
+      "share": 0.019613785938081087
+    },
+    {
+      "feature": "gclid_present",
+      "share": 0.019005713340362593
+    },
+    {
+      "feature": "ip24_prior",
+      "share": 0.018129127517149547
+    },
+    {
+      "feature": "click_rate_per_min",
+      "share": 0.017061604679299062
+    },
+    {
+      "feature": "referrer_kind=search",
+      "share": 0.016077978108303092
+    },
+    {
+      "feature": "traffic_medium=cpc",
+      "share": 0.015684412305634488
+    },
+    {
+      "feature": "is_paid",
+      "share": 0.013337839572883654
+    },
+    {
+      "feature": "lang_ur",
+      "share": 0.011391127603487653
+    },
+    {
+      "feature": "click_interval_cv",
+      "share": 0.01061304219742447
+    },
+    {
+      "feature": "event_span_sec",
+      "share": 0.00850314070271044
+    },
+    {
+      "feature": "pointer_moves",
+      "share": 0.007985920395861152
+    },
+    {
+      "feature": "os=Unknown",
+      "share": 0.007822584261093656
+    }
+  ],
+  "diagnostics": {
+    "ceiling_with_leaked_rubric_flags": {
+      "accuracy_4class": 0.7849151079714217,
+      "accuracy_fraud_vs_genuine": 0.8652012924460143,
+      "macro_f1_4class": 0.7660480547671399,
+      "explanation": "Even with the labelling rule's own flags as inputs, the honeypot outcome (bot vs probable_bot/suspicious) is not determined by behaviour, which caps 4-class accuracy."
+    },
+    "held_out_stores": {
+      "stores": [
+        "c114c4dd2ac7",
+        "230eb4849107"
+      ],
+      "rows": 45744,
+      "accuracy_4class": 0.7473985659321442,
+      "accuracy_fraud_vs_genuine": 0.8509312696747114,
+      "honeypot_detection_rate_any_flag": 0.9031022972707637,
+      "false_flag_rate_on_legit_any": 0.05590348737556859
+    }
+  },
+  "runtime_seconds": 860.3
+}

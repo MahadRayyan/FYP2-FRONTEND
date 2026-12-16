@@ -1,0 +1,24 @@
+Reproducibility check, 2026-12-15
+Two independent training runs from scratch, same machine, same command:
+  python -m ml.train --data adshield_synthetic_sessions_balanced_1000k_seed20261215.parquet
+  (run 2 wrote to separate results/artifacts folders)
+Then: python -m ml.compare_runs <run1 results> <run1 artifacts> <run2 results> <run2 artifacts>
+
+Dataset SHA-256:            b29072ebead6637af09f7d769ae908cb5c9541557f20be1b874d662c136e0300  (same in both runs)
+Model file SHA-256 run 1:   77f427b9143336659b458cd8ce7235806ec663cb1bef66d4359fa95f585c85b8
+Model file SHA-256 run 2:   77f427b9143336659b458cd8ce7235806ec663cb1bef66d4359fa95f585c85b8
+Test predictions hash 1:    c56c4310efcf6e1144db9b3e2c370361efce08bc9d11e51d5a77bcd7ebc43fbb
+Test predictions hash 2:    c56c4310efcf6e1144db9b3e2c370361efce08bc9d11e51d5a77bcd7ebc43fbb
+Model version (both):       xgb-fyp2-features-v2-b29072eb-s20261215
+metrics.json identical apart from wall-clock timings: True
+Honeypot detection run 1 / run 2: 0.917617 / 0.917617
+4-class accuracy run 1 / run 2:   0.730372 / 0.730372
+RESULT: IDENTICAL
+
+Settings: seed 20261215, 4 threads, XGBoost 3.4.1,
+NumPy 2.5.5, pandas 3.1.2, scikit-learn 1.10.0, Python 3.13.
+
+The deployed app does not retrain: it loads app/ml/artifacts/model.ubj (the file
+hashed above), so every restart serves exactly these predictions.
+Note: a different thread count or library version can change results in the
+last decimal places; keep the pinned versions and --n-jobs 4.

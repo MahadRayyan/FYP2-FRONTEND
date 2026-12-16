@@ -1,0 +1,194 @@
+{
+  "name": "AdShield — attack alerts (WhatsApp / Telegram)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "adshield-alert",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "31adbc5b-f026-450b-bc66-50a59b4587fc",
+      "name": "AdShield webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "19d10f05-bc80-471f-a315-51fb456c581a",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "AdShield webhook key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "9a63219d-50c7-498e-98ae-0815c9ac5569",
+              "leftValue": "={{ $json.body.recipient.channel }}",
+              "rightValue": "whatsapp",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4347a567-42d6-4d6e-8fa4-4585716345c4",
+      "name": "WhatsApp or Telegram?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.callmebot.com/whatsapp.php",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "phone",
+              "value": "={{ $json.body.recipient.whatsappPhone }}"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.body.message }}"
+            },
+            {
+              "name": "apikey",
+              "value": "={{ $json.body.recipient.callmebotApiKey }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "e3ee3b28-98ff-48f2-b47e-540465420391",
+      "name": "Send WhatsApp (CallMeBot)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.body.recipient.telegramChatId }}",
+        "text": "={{ $json.body.message }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "7578a160-a15f-4443-a29d-2f3d556415d0",
+      "name": "Send Telegram message",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        500,
+        400
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "",
+          "name": "AdShield Telegram bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true } }}",
+        "options": {}
+      },
+      "id": "2dbce421-14ea-4c52-b0f3-2c01dd07a7df",
+      "name": "Reply to AdShield",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        760,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "AdShield webhook": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp or Telegram?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp or Telegram?": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp (CallMeBot)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Telegram message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp (CallMeBot)": {
+      "main": [
+        [
+          {
+            "node": "Reply to AdShield",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Telegram message": {
+      "main": [
+        [
+          {
+            "node": "Reply to AdShield",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

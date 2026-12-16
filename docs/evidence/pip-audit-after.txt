@@ -1,0 +1,2 @@
+pip-audit -r backend/requirements.txt  (2026-12-15, pip-audit 2.10.1)
+No known vulnerabilities found

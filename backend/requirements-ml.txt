@@ -1,0 +1,9 @@
+# Offline training / evaluation only (ml/). Not needed by the web server.
+# Pinned so `python -m ml.train` reproduces the reported model exactly.
+-r requirements.txt
+pandas==3.1.2
+pyarrow==26.0.1
+scikit-learn==1.10.0
+matplotlib==3.11.2
+pip-audit==2.10.1
+PyJWT==2.15.1

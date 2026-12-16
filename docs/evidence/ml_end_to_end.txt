@@ -1,0 +1,22 @@
+Phase 4 end-to-end check (real HTTP, gunicorn -k eventlet, SQLite), 2026-12-15
+Model: xgb-fyp2-features-v2-b29072eb-s20261215 (loaded from app/ml/artifacts, not retrained)
+
+1. POST /api/event pageview from an iPhone UA          -> 201
+2. POST /api/event summary (scroll 70%, 95 s, Google)   -> {"ok":true}
+3. 12 scripted sessions, UA python-requests, 1 pageview + 10 clicks each, no JS summary
+
+GET /api/dashboard/summary (JWT)
+  {'mlHighRisk': 0, 'mlMediumRisk': 12, 'mlScoredSessions': 13}
+  -> the human session scored low, all 12 scripted sessions medium.
+
+GET /api/dashboard/ml/sessions?tier=all (first row)
+  riskScore 51, tier medium, predictedLabel suspicious,
+  probabilities {bot 0.0002, legit 0.0001, probable_bot 0.0114, suspicious 0.9884}
+  topSignals ["many sessions from this IP (1 h)", "session duration", "many sessions from this IP (24 h)"]
+
+GET /api/dashboard/events?limit=2
+  each FYP1 event keeps its FYP1 "label" and now also carries an "ml" object
+  (additive; FYP1 fields unchanged).
+
+Note: "high" is deliberately conservative after prior-shift correction (about
+98% precise on the synthetic test month); only the honeypot confirms a bot.

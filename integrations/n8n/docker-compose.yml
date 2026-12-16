@@ -1,0 +1,21 @@
+# Self-hosted n8n Community Edition — free (Sustainable Use License allows
+# internal use like this). Runs on your own PC, or a free VM such as
+# Oracle Cloud Always Free. See README.md in this folder.
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=Asia/Karachi
+      - TZ=Asia/Karachi
+      - N8N_SECURE_COOKIE=false          # set true once n8n is behind HTTPS
+      - N8N_DIAGNOSTICS_ENABLED=false
+      # Public HTTPS address of this n8n (e.g. a Cloudflare Tunnel URL) so the
+      # webhook URL n8n shows you is reachable from Render:
+      - WEBHOOK_URL=${N8N_PUBLIC_URL:-http://localhost:5678/}
+    volumes:
+      - n8n_data:/home/node/.n8n
+volumes:
+  n8n_data:

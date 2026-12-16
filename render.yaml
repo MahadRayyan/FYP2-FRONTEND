@@ -1,0 +1,51 @@
+# Render Blueprint for the FYP2 backend (optional — the FYP1 manual setup
+# keeps working too). Secrets are declared with sync:false so Render asks for
+# them in the dashboard; nothing secret is stored in this file.
+services:
+  - type: web
+    name: adshield-backend
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt && python scripts/download_geolite2.py
+    startCommand: gunicorn -k eventlet -w 1 run:app --bind 0.0.0.0:$PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.18
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: INGEST_TOKEN_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: PUBLIC_API_URL
+        sync: false
+      - key: INGEST_TOKEN_MODE
+        value: soft
+      - key: AD_PLATFORM_MODE
+        value: mock
+      - key: AD_TOKEN_ENCRYPTION_KEY
+        sync: false
+      - key: ALERT_TRANSPORT
+        value: log
+      - key: N8N_WEBHOOK_URL
+        sync: false
+      - key: N8N_WEBHOOK_SECRET
+        sync: false
+      - key: N8N_INTERNAL_API_KEY
+        sync: false
+      - key: ALERT_DASHBOARD_URL
+        sync: false
+      - key: MAXMIND_ACCOUNT_ID
+        sync: false
+      - key: MAXMIND_LICENSE_KEY
+        sync: false

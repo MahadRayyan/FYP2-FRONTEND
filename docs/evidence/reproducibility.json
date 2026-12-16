@@ -1,0 +1,28 @@
+{
+  "dataset_sha256": "b29072ebead6637af09f7d769ae908cb5c9541557f20be1b874d662c136e0300",
+  "same_dataset": true,
+  "run1_predictions_sha256": "c56c4310efcf6e1144db9b3e2c370361efce08bc9d11e51d5a77bcd7ebc43fbb",
+  "run2_predictions_sha256": "c56c4310efcf6e1144db9b3e2c370361efce08bc9d11e51d5a77bcd7ebc43fbb",
+  "identical_predictions": true,
+  "identical_metrics_excluding_timings": true,
+  "run1_model_sha256": "77f427b9143336659b458cd8ce7235806ec663cb1bef66d4359fa95f585c85b8",
+  "run2_model_sha256": "77f427b9143336659b458cd8ce7235806ec663cb1bef66d4359fa95f585c85b8",
+  "identical_model_file": true,
+  "model_version": "xgb-fyp2-features-v2-b29072eb-s20261215",
+  "same_model_version": true,
+  "headline": {
+    "honeypot_detection_run1": 0.917616646183837,
+    "honeypot_detection_run2": 0.917616646183837,
+    "accuracy_4class_run1": 0.7303724813357951,
+    "accuracy_4class_run2": 0.7303724813357951
+  },
+  "reproducibility_settings": {
+    "seed": 20261215,
+    "n_jobs": 4,
+    "xgboost": "3.4.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0"
+  },
+  "identical": true
+}

@@ -1,0 +1,214 @@
+{
+  "name": "AdShield — weekly PDF fraud report (Gmail)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "d59bb91b-4f9f-44e3-88c7-567386a9c5c3",
+      "name": "Every Monday 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3dc76051-5831-4ab1-8dcd-26ad858c3021",
+              "name": "apiUrl",
+              "value": "https://YOUR-BACKEND.onrender.com",
+              "type": "string"
+            },
+            {
+              "id": "2ff4f051-e02a-491e-a084-bb16a5044ed1",
+              "name": "fromEmail",
+              "value": "your.gmail.address@gmail.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6982f3cd-5d15-4fe5-b425-d1060fe5e710",
+      "name": "Settings (edit me)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.apiUrl }}/api/internal/weekly-report/recipients",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "ea43bb7d-d5b7-4c75-b90e-4d18fa8083be",
+      "name": "Get opted-in store owners",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "AdShield internal API key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "recipients",
+        "options": {}
+      },
+      "id": "614b381c-b159-4f9b-80be-ee9c0c7fb6d9",
+      "name": "One item per store",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Settings (edit me)').first().json.apiUrl }}/api/internal/weekly-report/{{ $json.siteId }}.pdf",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "8c683370-a625-4c5b-a2b4-07f09c39a660",
+      "name": "Download PDF",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "AdShield internal API key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('Settings (edit me)').first().json.fromEmail }}",
+        "toEmail": "={{ $('One item per store').item.json.email }}",
+        "subject": "=AdShield weekly fraud report — {{ $('One item per store').item.json.storeName }}",
+        "emailFormat": "text",
+        "text": "=Hi,\n\nAttached is this week's AdShield fraud report for {{ $('One item per store').item.json.storeName }}.\n\nHoneypot figures are confirmed bots; ML and heuristic figures are estimates.\n\n— AdShield AI",
+        "options": {
+          "attachments": "data"
+        }
+      },
+      "id": "3a1a265b-2625-47ca-903b-90ac4e203496",
+      "name": "Email report (Gmail SMTP)",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1100,
+        300
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "",
+          "name": "Gmail SMTP (app password)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every Monday 09:00": {
+      "main": [
+        [
+          {
+            "node": "Settings (edit me)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings (edit me)": {
+      "main": [
+        [
+          {
+            "node": "Get opted-in store owners",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get opted-in store owners": {
+      "main": [
+        [
+          {
+            "node": "One item per store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per store": {
+      "main": [
+        [
+          {
+            "node": "Download PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download PDF": {
+      "main": [
+        [
+          {
+            "node": "Email report (Gmail SMTP)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {},
+  "tags": []
+}

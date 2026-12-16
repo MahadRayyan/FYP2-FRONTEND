@@ -1,0 +1,11 @@
+npm audit BEFORE (FYP1 lockfile + leaflet): 9 vulnerabilities (1 moderate, 8 high) in:
+nanoid  <3.3.18
+playwright  <1.55.1
+postcss  <=8.5.22
+react-router  6.0.0 - 7.18.4
+source-map-js  1.0.0 - 1.2.1
+vite  8.0.0 - 8.1.5
+ws  8.0.0 - 8.22.2
+
+npm audit after 'npm audit fix' (2026-12-15)
+found 0 vulnerabilities

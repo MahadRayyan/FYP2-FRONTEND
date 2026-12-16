@@ -1,0 +1,20 @@
+Generated 2026-12-15T19:08Z. FYP2 backend, default limits, INGEST_TOKEN_MODE=enforce.
+
+== 1. Unsigned event (attacker copied site_id from page source) ==
+{"error":"Invalid or expired token."}
+ HTTP 401
+
+== 2. Token issued to 198.51.100.66, replayed from 203.0.113.10 ==
+{"error":"Invalid or expired token."}
+ HTTP 401
+same token from the IP it was issued to:
+{"ok":true}
+ HTTP 201
+
+== 3. Flood /api/honeypot from one IP (limit 10/minute) ==
+200 200 200 200 200 200 200 200 200 200 429 429 429 
+
+
+Note: in these local runs the TCP peer is 127.0.0.1, which stands in for the
+hosting proxy, so the right-most X-Forwarded-For entry plays the role of the
+address the proxy saw. See docs/SECURITY.md for the production proxy chain.
